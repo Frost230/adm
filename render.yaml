@@ -1,37 +1,45 @@
 
 databases:
   - name: drip-client-db
-    plan: basic-256mb
+    plan: free
     databaseName: drip_client
     user: drip_client
 
 services:
+  # BACKEND API
   - type: web
     name: drip-client-api
     runtime: node
     rootDir: backend
-    plan: starter
+    plan: free
     buildCommand: npm install
     startCommand: npm start
     healthCheckPath: /health
     envVars:
       - key: NODE_ENV
         value: production
+
       - key: DATABASE_URL
         fromDatabase:
           name: drip-client-db
           property: connectionString
+
       - key: DATABASE_SSL
         value: "false"
+
       - key: ADMIN_API_TOKEN
         generateValue: true
+
       - key: ROBLOX_SHARED_SECRET
         generateValue: true
+
       - key: CORS_ORIGIN
         sync: false
+
       - key: ROBLOX_ADMIN_USER_IDS
         sync: false
 
+  # FRONTEND DASHBOARD
   - type: web
     name: drip-client-dashboard
     runtime: static
