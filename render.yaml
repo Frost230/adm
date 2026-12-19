@@ -1,3 +1,4 @@
+
 databases:
   - name: drip-client-db
     plan: basic-256mb
@@ -31,8 +32,9 @@ services:
       - key: ROBLOX_ADMIN_USER_IDS
         sync: false
 
-  - type: static
+  - type: web
     name: drip-client-dashboard
+    runtime: static
     rootDir: frontend
     buildCommand: npm install && npm run build
     staticPublishPath: dist
